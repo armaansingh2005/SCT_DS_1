@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Population Data Visualization</title>
+
+
+<style>
+
+/* Reset */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',Arial;
+}
+
+
+
+/* Background */
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(
+    135deg,
+    #667eea,
+    #764ba2
+    );
+
+}
+
+
+
+
+.container{
+
+    width:800px;
+    max-width:90%;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:25px;
+
+
+    box-shadow:
+    0 20px 50px
+    rgba(0,0,0,.4);
+
+
+    animation:show .8s ease;
+
+}
+
+
+
+@keyframes show{
+
+from{
+
+opacity:0;
+transform:scale(.6);
+
+}
+
+to{
+
+opacity:1;
+transform:scale(1);
+
+}
+
+}
+
+
+
+
+h1{
+
+text-align:center;
+
+margin-bottom:20px;
+
+color:#333;
+
+}
+
+
+
+
+
+.buttons{
+
+text-align:center;
+
+margin-bottom:30px;
+
+}
+
+
+
+button{
+
+padding:12px 25px;
+
+border:none;
+
+border-radius:25px;
+
+background:#667eea;
+
+color:white;
+
+cursor:pointer;
+
+font-size:16px;
+
+margin:5px;
+
+transition:.3s;
+
+}
+
+
+
+button:hover{
+
+background:#764ba2;
+
+transform:scale(1.1);
+
+}
+
+
+
+
+.chart{
+
+height:350px;
+
+display:flex;
+
+align-items:flex-end;
+
+justify-content:space-around;
+
+border-left:3px solid #333;
+
+border-bottom:3px solid #333;
+
+padding:20px;
+
+}
+
+
+
+
+.bar{
+
+width:70px;
+
+border-radius:
+15px 15px 0 0;
+
+
+background:
+linear-gradient(
+#667eea,
+#764ba2
+);
+
+
+display:flex;
+
+align-items:flex-end;
+
+justify-content:center;
+
+
+color:white;
+
+font-weight:bold;
+
+
+animation:
+grow 1s ease;
+
+
+position:relative;
+
+}
+
+
+
+
+@keyframes grow{
+
+
+from{
+
+height:0;
+
+}
+
+}
+
+
+
+.label{
+
+
+position:absolute;
+
+bottom:-35px;
+
+color:#333;
+
+font-size:15px;
+
+}
+
+
+
+
+.value{
+
+margin-bottom:10px;
+
+}
+
+
+
+
+
+.title{
+
+text-align:center;
+
+font-size:22px;
+
+margin-bottom:20px;
+
+font-weight:bold;
+
+color:#764ba2;
+
+}
+
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="container">
+
+
+<h1>📊 Population Visualization</h1>
+
+
+
+<div class="buttons">
+
+
+<button onclick="showAge()">
+
+Age Histogram
+
+</button>
+
+
+
+<button onclick="showGender()">
+
+Gender Chart
+
+</button>
+
+
+</div>
+
+
+
+<div class="title" id="title"></div>
+
+
+<div class="chart" id="chart">
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<script>
+
+
+const chart =
+document.getElementById("chart");
+
+
+
+const title =
+document.getElementById("title");
+
+
+
+
+
+// Age Data
+
+let ageData=[
+
+
+{
+name:"0-10",
+value:30
+},
+
+
+{
+name:"11-20",
+value:70
+},
+
+
+{
+name:"21-30",
+value:95
+},
+
+
+{
+name:"31-40",
+value:60
+},
+
+
+{
+name:"41+",
+value:40
+}
+
+
+];
+
+
+
+
+
+// Gender Data
+
+
+let genderData=[
+
+
+{
+name:"Male",
+value:65
+},
+
+
+{
+name:"Female",
+value:55
+},
+
+
+{
+name:"Other",
+value:15
+}
+
+
+];
+
+
+
+
+
+
+
+
+
+function createChart(data,text){
+
+
+
+chart.innerHTML="";
+
+
+title.innerHTML=text;
+
+
+
+data.forEach(item=>{
+
+
+
+let bar =
+document.createElement("div");
+
+
+
+bar.className="bar";
+
+
+
+bar.style.height =
+item.value*3+"px";
+
+
+
+bar.innerHTML =
+
+`
+
+<span class="value">
+
+${item.value}
+
+</span>
+
+
+<span class="label">
+
+${item.name}
+
+</span>
+
+`;
+
+
+
+chart.appendChild(bar);
+
+
+
+});
+
+
+
+}
+
+
+
+
+
+
+
+function showAge(){
+
+
+createChart(
+
+ageData,
+
+"Age Distribution Histogram"
+
+);
+
+
+}
+
+
+
+
+
+
+function showGender(){
+
+
+createChart(
+
+genderData,
+
+"Gender Distribution Bar Chart"
+
+);
+
+
+
+}
+
+
+
+
+
+
+// Default chart
+
+showAge();
+
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
